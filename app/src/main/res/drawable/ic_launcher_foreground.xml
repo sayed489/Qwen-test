@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer crimson silicon die frame (strictly inside 66dp safe zone: 21..87) -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M31,27 L77,27 C79.2,27 81,28.8 81,31 L81,77 C81,79.2 79.2,81 77,81 L31,81 C28.8,81 27,79.2 27,77 L27,31 C27,28.8 28.8,27 31,27 Z" />
+    <!-- Chip pins (top, bottom, left, right) -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M38,21h4v6h-4z M52,21h4v6h-4z M66,21h4v6h-4z M38,81h4v6h-4z M52,81h4v6h-4z M66,81h4v6h-4z M21,38h6v4h-6z M21,52h6v4h-6z M21,66h6v4h-6z M81,38h6v4h-6z M81,52h6v4h-6z M81,66h6v4h-6z" />
+    <!-- Inner dark die cavity -->
+    <path
+        android:fillColor="#0D0E14"
+        android:pathData="M35,35 L73,35 L73,73 L35,73 Z" />
+    <!-- Bold 4-bit matrix bolt / Q4 emblem -->
+    <path
+        android:fillColor="#FAF7F2"
+        android:pathData="M56,39 L42,56 L52,56 L49,69 L66,51 L55,51 Z" />
+    <!-- 4-bit corner quantization nodes -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M38,38h4v4h-4z M66,38h4v4h-4z M38,66h4v4h-4z M66,66h4v4h-4z" />
+</vector>

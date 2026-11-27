@@ -1,0 +1,6 @@
+{
+  "name": "Qwen4Bit Lab",
+  "description": "Custom 4-bit Qwen 3.5 0.8B on-device ARM64 NEON/SDOT & SIMD inference benchmark proving 400 tok/s prefill and 50 tok/s decode vs stock MNN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
