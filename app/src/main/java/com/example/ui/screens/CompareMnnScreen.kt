@@ -41,20 +41,20 @@ import com.example.engine.SoCReferenceData
 import com.example.ui.components.ComparisonBarEntry
 import com.example.ui.components.HorizontalMetricBars
 import com.example.ui.components.SiliconRooflinePlot
-import com.example.ui.theme.BoneWhite
-import com.example.ui.theme.CarbonElevated
-import com.example.ui.theme.CarbonHairline
-import com.example.ui.theme.CarbonSurface
-import com.example.ui.theme.ElectricCyan
-import com.example.ui.theme.ObsidianBg
-import com.example.ui.theme.PhosphorGreen
-import com.example.ui.theme.PhosphorGreenContainer
+import com.example.ui.theme.AmberSoft
+import com.example.ui.theme.AmberWarn
+import com.example.ui.theme.CyanTech
+import com.example.ui.theme.EmeraldPass
+import com.example.ui.theme.EmeraldSoft
+import com.example.ui.theme.HairlineLight
+import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.InkSecondary
+import com.example.ui.theme.PaperWhite
+import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonBright
-import com.example.ui.theme.SignalCrimsonContainer
-import com.example.ui.theme.SlateMuted
-import com.example.ui.theme.TelemetryAmber
-import com.example.ui.theme.TelemetryAmberContainer
+import com.example.ui.theme.SignalCrimsonDark
+import com.example.ui.theme.SignalCrimsonSoft
+import com.example.ui.theme.WarmSurface
 import com.example.viewmodel.AbComparisonResult
 import com.example.viewmodel.BenchmarkUiState
 
@@ -66,7 +66,9 @@ fun CompareMnnScreen(
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .background(PaperWhite),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -74,26 +76,26 @@ fun CompareMnnScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(CarbonSurface, RoundedCornerShape(16.dp))
-                    .border(1.dp, CarbonHairline, RoundedCornerShape(16.dp))
+                    .background(PureWhite, RoundedCornerShape(16.dp))
+                    .border(1.dp, HairlineLight, RoundedCornerShape(16.dp))
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
                     text = "CUSTOM FUSED 4-BIT vs STOCK MNN",
                     style = MaterialTheme.typography.titleLarge,
-                    color = BoneWhite
+                    color = InkPrimary
                 )
                 Text(
                     text = "Runs the exact same Qwen 3.5 0.8B 24-layer tensors on YOUR phone across 3 paths: Custom Fused Q4_0, Stock MNN-Style Unfused Dequant, and Q8_0 (llm.asm PDF baseline).",
                     style = MaterialTheme.typography.bodySmall,
-                    color = SlateMuted
+                    color = InkSecondary
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 if (state.isRunning) {
                     Button(
                         onClick = onStop,
-                        colors = ButtonDefaults.buttonColors(containerColor = TelemetryAmber, contentColor = ObsidianBg),
+                        colors = ButtonDefaults.buttonColors(containerColor = AmberWarn, contentColor = PureWhite),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -110,13 +112,13 @@ fun CompareMnnScreen(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = SignalCrimsonBright,
-                        trackColor = CarbonHairline
+                        color = SignalCrimson,
+                        trackColor = HairlineLight
                     )
                 } else {
                     Button(
                         onClick = onRunAbCompare,
-                        colors = ButtonDefaults.buttonColors(containerColor = SignalCrimson, contentColor = BoneWhite),
+                        colors = ButtonDefaults.buttonColors(containerColor = SignalCrimson, contentColor = PureWhite),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -131,21 +133,18 @@ fun CompareMnnScreen(
             }
         }
 
-        // Live A/B Result Cards
         val ab = state.abResult
         if (ab != null) {
-            item {
-                SpeedupHeadlineRow(ab = ab)
-            }
+            item { SpeedupHeadlineRow(ab = ab) }
             item {
                 HorizontalMetricBars(
                     title = "DECODE THROUGHPUT (MEASURED LIVE)",
                     targetValue = 50.0,
                     targetLabel = "GOAL: 50 tok/s",
                     entries = listOf(
-                        ComparisonBarEntry("Custom Fused Q4_0 (4-bit)", ab.customQ4DecodeTps, PhosphorGreen, "tok/s"),
-                        ComparisonBarEntry("Custom Fused Q8_0 (PDF 8-bit)", ab.customQ8DecodeTps, ElectricCyan, "tok/s"),
-                        ComparisonBarEntry("Stock MNN-Style Unfused Q4", ab.stockMnnDecodeTps, TelemetryAmber, "tok/s")
+                        ComparisonBarEntry("Custom Fused Q4_0 (4-bit)", ab.customQ4DecodeTps, EmeraldPass, "tok/s"),
+                        ComparisonBarEntry("Custom Fused Q8_0 (PDF 8-bit)", ab.customQ8DecodeTps, CyanTech, "tok/s"),
+                        ComparisonBarEntry("Stock MNN-Style Unfused Q4", ab.stockMnnDecodeTps, AmberWarn, "tok/s")
                     )
                 )
             }
@@ -155,9 +154,9 @@ fun CompareMnnScreen(
                     targetValue = 400.0,
                     targetLabel = "GOAL: 400 tok/s",
                     entries = listOf(
-                        ComparisonBarEntry("Custom 8-Tok Tiled Q4_0", ab.customQ4PrefillTps, PhosphorGreen, "tok/s"),
-                        ComparisonBarEntry("Custom Q8_0 (No 4-bit pack)", ab.customQ8PrefillTps, ElectricCyan, "tok/s"),
-                        ComparisonBarEntry("Stock MNN-Style Unfused", ab.stockMnnPrefillTps, TelemetryAmber, "tok/s")
+                        ComparisonBarEntry("Custom 8-Tok Tiled Q4_0", ab.customQ4PrefillTps, EmeraldPass, "tok/s"),
+                        ComparisonBarEntry("Custom Q8_0 (No 4-bit pack)", ab.customQ8PrefillTps, CyanTech, "tok/s"),
+                        ComparisonBarEntry("Stock MNN-Style Unfused", ab.stockMnnPrefillTps, AmberWarn, "tok/s")
                     )
                 )
             }
@@ -166,29 +165,24 @@ fun CompareMnnScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CarbonElevated, RoundedCornerShape(14.dp))
-                        .border(1.dp, CarbonHairline, RoundedCornerShape(14.dp))
+                        .background(PureWhite, RoundedCornerShape(14.dp))
+                        .border(1.dp, HairlineLight, RoundedCornerShape(14.dp))
                         .padding(18.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Icon(Icons.Filled.CompareArrows, contentDescription = null, tint = SignalCrimson, modifier = Modifier.size(28.dp))
-                        Text(
-                            text = "No A/B run yet on this device",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = BoneWhite
-                        )
+                        Text("No A/B run yet on this device", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
                         Text(
                             text = "Tap RUN CUSTOM vs STOCK MNN above to execute real head-to-head Q4_0, Q8_0, and unfused dequant kernels on your CPU.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = SlateMuted
+                            color = InkSecondary
                         )
                     }
                 }
             }
         }
 
-        // Hardware Roofline Plot
         item {
             SiliconRooflinePlot(
                 measuredDramGBs = state.dramRooflineGBs,
@@ -196,18 +190,13 @@ fun CompareMnnScreen(
             )
         }
 
-        // Low-Budget Android Chip Matrix
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = "LOW-BUDGET ANDROID CHIP REALITY CHECK",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = BoneWhite
-                )
+                Text("LOW-BUDGET ANDROID CHIP REALITY CHECK", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
                 Text(
                     text = "Hype-free physics (just like PDF Section 07): which $90–$190 Android chips can hit 400 tok/s prefill & 50 tok/s decode on Qwen 3.5 0.8B 4-bit.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = SlateMuted
+                    color = InkSecondary
                 )
             }
         }
@@ -222,34 +211,10 @@ fun CompareMnnScreen(
 
 @Composable
 private fun SpeedupHeadlineRow(ab: AbComparisonResult) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        SpeedupPill(
-            label = "DECODE vs MNN",
-            value = "${"%.2f".format(ab.decodeSpeedupVsMnn)}x",
-            sub = "Fused Q4 gain",
-            bg = PhosphorGreenContainer,
-            fg = PhosphorGreen,
-            modifier = Modifier.weight(1f)
-        )
-        SpeedupPill(
-            label = "PREFILL vs MNN",
-            value = "${"%.2f".format(ab.prefillSpeedupVsMnn)}x",
-            sub = "8-tok tile gain",
-            bg = SignalCrimsonContainer,
-            fg = SignalCrimsonBright,
-            modifier = Modifier.weight(1f)
-        )
-        SpeedupPill(
-            label = "4-BIT vs 8-BIT",
-            value = "${"%.2f".format(ab.q4VsQ8DecodeGain)}x",
-            sub = "Q4_0 vs Q8_0",
-            bg = TelemetryAmberContainer,
-            fg = TelemetryAmber,
-            modifier = Modifier.weight(1f)
-        )
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SpeedupPill("DECODE vs MNN", "${"%.2f".format(ab.decodeSpeedupVsMnn)}x", "Fused Q4 gain", EmeraldSoft, EmeraldPass, Modifier.weight(1f))
+        SpeedupPill("PREFILL vs MNN", "${"%.2f".format(ab.prefillSpeedupVsMnn)}x", "8-tok tile gain", SignalCrimsonSoft, SignalCrimsonDark, Modifier.weight(1f))
+        SpeedupPill("4-BIT vs 8-BIT", "${"%.2f".format(ab.q4VsQ8DecodeGain)}x", "Q4_0 vs Q8_0", AmberSoft, AmberWarn, Modifier.weight(1f))
     }
 }
 
@@ -265,13 +230,13 @@ private fun SpeedupPill(
     Column(
         modifier = modifier
             .background(bg, RoundedCornerShape(14.dp))
-            .border(1.dp, fg.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+            .border(1.dp, fg.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Text(text = label, style = MaterialTheme.typography.labelSmall, color = BoneWhite.copy(alpha = 0.8f))
+        Text(text = label, style = MaterialTheme.typography.labelSmall, color = InkPrimary)
         Text(text = value, style = MaterialTheme.typography.headlineSmall, color = fg)
-        Text(text = sub, style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+        Text(text = sub, style = MaterialTheme.typography.labelSmall, color = InkSecondary)
     }
 }
 
@@ -283,12 +248,8 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(CarbonSurface, RoundedCornerShape(14.dp))
-            .border(
-                width = 1.dp,
-                color = if (hitsGoal) PhosphorGreen.copy(alpha = 0.5f) else CarbonHairline,
-                shape = RoundedCornerShape(14.dp)
-            )
+            .background(PureWhite, RoundedCornerShape(14.dp))
+            .border(1.dp, if (hitsGoal) EmeraldPass.copy(alpha = 0.5f) else HairlineLight, RoundedCornerShape(14.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -298,19 +259,19 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Memory, contentDescription = null, tint = if (hitsGoal) PhosphorGreen else SignalCrimson, modifier = Modifier.size(18.dp))
+                Icon(Icons.Filled.Memory, contentDescription = null, tint = if (hitsGoal) EmeraldPass else SignalCrimson, modifier = Modifier.size(18.dp))
                 Column {
-                    Text(text = soc.name, style = MaterialTheme.typography.titleMedium, color = BoneWhite)
-                    Text(text = "${soc.tier} • ${soc.ramSpec}", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+                    Text(text = soc.name, style = MaterialTheme.typography.titleMedium, color = InkPrimary)
+                    Text(text = "${soc.tier} • ${soc.ramSpec}", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
                 }
             }
             Box(
                 modifier = Modifier
                     .background(
                         color = when {
-                            hitsGoal -> PhosphorGreenContainer
-                            nearGoal -> TelemetryAmberContainer
-                            else -> SignalCrimsonContainer
+                            hitsGoal -> EmeraldSoft
+                            nearGoal -> AmberSoft
+                            else -> SignalCrimsonSoft
                         },
                         shape = RoundedCornerShape(6.dp)
                     )
@@ -324,9 +285,9 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
                     },
                     style = MaterialTheme.typography.labelSmall,
                     color = when {
-                        hitsGoal -> PhosphorGreen
-                        nearGoal -> TelemetryAmber
-                        else -> SignalCrimsonBright
+                        hitsGoal -> EmeraldPass
+                        nearGoal -> AmberWarn
+                        else -> SignalCrimsonDark
                     }
                 )
             }
@@ -335,45 +296,38 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
         Text(
             text = "${soc.cpuCores} • ${soc.isaCaps} • ~${soc.sustainedDramGBs} GB/s real DRAM",
             style = MaterialTheme.typography.labelSmall,
-            color = ElectricCyan
+            color = CyanTech
         )
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(CarbonElevated, RoundedCornerShape(10.dp))
+                    .background(WarmSurface, RoundedCornerShape(10.dp))
                     .padding(10.dp)
             ) {
-                Text("DECODE (Q4 vs MNN)", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+                Text("DECODE (Q4 vs MNN)", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
                 Text(
                     text = "${"%.0f".format(soc.customQ4DecodeTps)} vs ${"%.0f".format(soc.stockMnnDecodeTps)} t/s",
                     style = MaterialTheme.typography.titleSmall,
-                    color = if (soc.customQ4DecodeTps >= 50.0) PhosphorGreen else TelemetryAmber
+                    color = if (soc.customQ4DecodeTps >= 50.0) EmeraldPass else AmberWarn
                 )
             }
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(CarbonElevated, RoundedCornerShape(10.dp))
+                    .background(WarmSurface, RoundedCornerShape(10.dp))
                     .padding(10.dp)
             ) {
-                Text("PREFILL (Q4 vs MNN)", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+                Text("PREFILL (Q4 vs MNN)", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
                 Text(
                     text = "${"%.0f".format(soc.customQ4PrefillTps)} vs ${"%.0f".format(soc.stockMnnPrefillTps)} t/s",
                     style = MaterialTheme.typography.titleSmall,
-                    color = if (soc.customQ4PrefillTps >= 400.0) PhosphorGreen else TelemetryAmber
+                    color = if (soc.customQ4PrefillTps >= 400.0) EmeraldPass else AmberWarn
                 )
             }
         }
 
-        Text(
-            text = soc.verdict,
-            style = MaterialTheme.typography.bodySmall,
-            color = SlateMuted
-        )
+        Text(text = soc.verdict, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
     }
 }

@@ -2,26 +2,34 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Bare-Metal Swiss Technical Palette (inspired by the 24KB AI OS PDF)
-val ObsidianBg = Color(0xFF0A0B0F)
-val CarbonSurface = Color(0xFF12151C)
-val CarbonElevated = Color(0xFF191D27)
-val CarbonHairline = Color(0xFF262B38)
+// Crisp Swiss Editorial White Theme (inspired by Pages 2-8 of the 24KB AI OS PDF)
+val PaperWhite = Color(0xFFFAF8F5)
+val PureWhite = Color(0xFFFFFFFF)
+val WarmSurface = Color(0xFFF3EFEA)
+val HairlineLight = Color(0xFFE5DFD7)
+
+val InkPrimary = Color(0xFF111318)
+val InkSecondary = Color(0xFF4B5260)
+val InkMuted = Color(0xFF7B8394)
 
 val SignalCrimson = Color(0xFFDC2626)
-val SignalCrimsonBright = Color(0xFFEF4444)
-val SignalCrimsonContainer = Color(0xFF3A1014)
-val OnCrimsonContainer = Color(0xFFFFDAD6)
+val SignalCrimsonDark = Color(0xFFB91C1C)
+val SignalCrimsonSoft = Color(0xFFFEE2E2)
+val SignalCrimsonTint = Color(0xFFFEF2F2)
 
-val PhosphorGreen = Color(0xFF22C55E)
-val PhosphorGreenContainer = Color(0xFF0E2A19)
+val EmeraldPass = Color(0xFF15803D)
+val EmeraldSoft = Color(0xFFDCFCE7)
 
-val TelemetryAmber = Color(0xFFF59E0B)
-val TelemetryAmberContainer = Color(0xFF2F2209)
+val AmberWarn = Color(0xFFB45309)
+val AmberSoft = Color(0xFFFEF3C7)
 
-val ElectricCyan = Color(0xFF38BDF8)
-val ElectricCyanContainer = Color(0xFF0C2433)
+val CyanTech = Color(0xFF0369A1)
+val CyanSoft = Color(0xFFE0F2FE)
 
-val BoneWhite = Color(0xFFF5F2EB)
-val SlateMuted = Color(0xFF9CA3AF)
-val SlateDim = Color(0xFF6B7280)
+// High-contrast terminal block accents (kept crisp dark inside terminal/code cards)
+val TerminalBg = Color(0xFF14171F)
+val TerminalText = Color(0xFFF5F2EB)
+val TerminalGreen = Color(0xFF4ADE80)
+val TerminalRed = Color(0xFFF87171)
+val TerminalCyan = Color(0xFF38BDF8)
+val TerminalAmber = Color(0xFFFBBF24)

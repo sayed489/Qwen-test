@@ -1,12 +1,14 @@
 <resources>
     <string name="app_name">Qwen4Bit Lab</string>
-    <string name="tab_live_proof">Live Proof</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_live_proof">Bench</string>
     <string name="tab_compare_mnn">vs MNN</string>
-    <string name="tab_blueprint">Blueprint</string>
+    <string name="tab_blueprint">Guide</string>
     <string name="action_run_proof">RUN LIVE 4-BIT PROOF</string>
     <string name="action_stop_proof">STOP BENCHMARK</string>
     <string name="action_run_ab">RUN CUSTOM vs STOCK MNN</string>
     <string name="label_prefill_target">PREFILL TARGET: 400 TOK/S</string>
     <string name="label_decode_target">DECODE TARGET: 50 TOK/S</string>
     <string name="label_live_console">qwen4-asm&gt; LIVE TELEMETRY</string>
+    <string name="chat_input_placeholder">Send prompt or /bench, /ab, /info…</string>
 </resources>

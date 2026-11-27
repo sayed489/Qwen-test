@@ -1,7 +1,9 @@
 package com.example
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,12 +18,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.filled.Architecture
 import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.outlined.Architecture
 import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -46,15 +51,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.screens.BlueprintScreen
+import com.example.ui.screens.ChatScreen
 import com.example.ui.screens.CompareMnnScreen
 import com.example.ui.screens.LiveProofScreen
-import com.example.ui.theme.BoneWhite
-import com.example.ui.theme.CarbonSurface
-import com.example.ui.theme.ObsidianBg
+import com.example.ui.theme.HairlineLight
+import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.InkSecondary
+import com.example.ui.theme.PaperWhite
+import com.example.ui.theme.PureWhite
 import com.example.ui.theme.Qwen4BitTheme
 import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonContainer
-import com.example.ui.theme.SlateMuted
+import com.example.ui.theme.SignalCrimsonSoft
 import com.example.viewmodel.BenchmarkViewModel
 
 private enum class LabTab(
@@ -63,6 +70,7 @@ private enum class LabTab(
     val unselectedIcon: ImageVector,
     val tag: String
 ) {
+    CHAT(R.string.tab_chat, Icons.AutoMirrored.Filled.Chat, Icons.AutoMirrored.Outlined.Chat, "nav_chat"),
     LIVE_PROOF(R.string.tab_live_proof, Icons.Filled.Speed, Icons.Outlined.Speed, "nav_live_proof"),
     COMPARE_MNN(R.string.tab_compare_mnn, Icons.Filled.CompareArrows, Icons.Outlined.CompareArrows, "nav_compare_mnn"),
     BLUEPRINT(R.string.tab_blueprint, Icons.Filled.Architecture, Icons.Outlined.Architecture, "nav_blueprint")
@@ -71,7 +79,10 @@ private enum class LabTab(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+        )
         setContent {
             Qwen4BitTheme {
                 Qwen4BitApp()
@@ -85,57 +96,59 @@ private fun Qwen4BitApp(
     viewModel: BenchmarkViewModel = viewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var currentTab by rememberSaveable { mutableStateOf(LabTab.LIVE_PROOF) }
+    var currentTab by rememberSaveable { mutableStateOf(LabTab.CHAT) }
 
-    // Return to primary Live Proof screen when pressing Back on secondary tabs
-    BackHandler(enabled = currentTab != LabTab.LIVE_PROOF) {
-        currentTab = LabTab.LIVE_PROOF
+    BackHandler(enabled = currentTab != LabTab.CHAT) {
+        currentTab = LabTab.CHAT
     }
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObsidianBg)
+            .background(PaperWhite)
     ) {
         val useNavRail = maxWidth >= 600.dp
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            containerColor = ObsidianBg,
+            containerColor = PaperWhite,
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
                 if (!useNavRail) {
-                    NavigationBar(
-                        containerColor = CarbonSurface,
-                        contentColor = BoneWhite
-                    ) {
-                        LabTab.entries.forEach { tab ->
-                            val selected = currentTab == tab
-                            val label = stringResource(tab.labelRes)
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { currentTab = tab },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = label
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
-                                },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = BoneWhite,
-                                    selectedTextColor = BoneWhite,
-                                    indicatorColor = SignalCrimson,
-                                    unselectedIconColor = SlateMuted,
-                                    unselectedTextColor = SlateMuted
-                                ),
-                                modifier = Modifier.testTag(tab.tag)
-                            )
+                    androidx.compose.foundation.layout.Column {
+                        HorizontalDivider(color = HairlineLight, thickness = 1.dp)
+                        NavigationBar(
+                            containerColor = PureWhite,
+                            contentColor = InkPrimary
+                        ) {
+                            LabTab.entries.forEach { tab ->
+                                val selected = currentTab == tab
+                                val label = stringResource(tab.labelRes)
+                                NavigationBarItem(
+                                    selected = selected,
+                                    onClick = { currentTab = tab },
+                                    icon = {
+                                        Icon(
+                                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                            contentDescription = label
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            text = label,
+                                            style = MaterialTheme.typography.labelSmall
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = SignalCrimson,
+                                        selectedTextColor = SignalCrimson,
+                                        indicatorColor = SignalCrimsonSoft,
+                                        unselectedIconColor = InkSecondary,
+                                        unselectedTextColor = InkSecondary
+                                    ),
+                                    modifier = Modifier.testTag(tab.tag)
+                                )
+                            }
                         }
                     }
                 }
@@ -148,8 +161,8 @@ private fun Qwen4BitApp(
             ) {
                 if (useNavRail) {
                     NavigationRail(
-                        containerColor = CarbonSurface,
-                        contentColor = BoneWhite,
+                        containerColor = PureWhite,
+                        contentColor = InkPrimary,
                         modifier = Modifier.fillMaxHeight()
                     ) {
                         LabTab.entries.forEach { tab ->
@@ -166,11 +179,11 @@ private fun Qwen4BitApp(
                                 },
                                 label = { Text(label, style = MaterialTheme.typography.labelSmall) },
                                 colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = BoneWhite,
-                                    selectedTextColor = BoneWhite,
-                                    indicatorColor = SignalCrimsonContainer,
-                                    unselectedIconColor = SlateMuted,
-                                    unselectedTextColor = SlateMuted
+                                    selectedIconColor = SignalCrimson,
+                                    selectedTextColor = SignalCrimson,
+                                    indicatorColor = SignalCrimsonSoft,
+                                    unselectedIconColor = InkSecondary,
+                                    unselectedTextColor = InkSecondary
                                 ),
                                 modifier = Modifier.testTag(tab.tag)
                             )
@@ -187,6 +200,13 @@ private fun Qwen4BitApp(
                         .widthIn(max = 760.dp)
 
                     when (currentTab) {
+                        LabTab.CHAT -> ChatScreen(
+                            state = state,
+                            onSendPrompt = viewModel::sendChatPrompt,
+                            onStop = viewModel::stopBenchmark,
+                            onInspectLocalModel = viewModel::inspectLocalModelUri,
+                            modifier = contentModifier
+                        )
                         LabTab.LIVE_PROOF -> LiveProofScreen(
                             state = state,
                             onSelectQuant = viewModel::selectQuant,

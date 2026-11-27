@@ -1,32 +1,32 @@
 package com.example.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val BareMetalDarkColorScheme = darkColorScheme(
+private val EditorialWhiteColorScheme = lightColorScheme(
     primary = SignalCrimson,
-    onPrimary = BoneWhite,
-    primaryContainer = SignalCrimsonContainer,
-    onPrimaryContainer = OnCrimsonContainer,
-    secondary = PhosphorGreen,
-    onSecondary = ObsidianBg,
-    secondaryContainer = PhosphorGreenContainer,
-    onSecondaryContainer = PhosphorGreen,
-    tertiary = TelemetryAmber,
-    onTertiary = ObsidianBg,
-    tertiaryContainer = TelemetryAmberContainer,
-    onTertiaryContainer = TelemetryAmber,
-    background = ObsidianBg,
-    onBackground = BoneWhite,
-    surface = CarbonSurface,
-    onSurface = BoneWhite,
-    surfaceVariant = CarbonElevated,
-    onSurfaceVariant = SlateMuted,
-    outline = CarbonHairline,
-    outlineVariant = CarbonHairline,
-    error = SignalCrimsonBright,
-    onError = BoneWhite
+    onPrimary = PureWhite,
+    primaryContainer = SignalCrimsonSoft,
+    onPrimaryContainer = SignalCrimsonDark,
+    secondary = EmeraldPass,
+    onSecondary = PureWhite,
+    secondaryContainer = EmeraldSoft,
+    onSecondaryContainer = EmeraldPass,
+    tertiary = AmberWarn,
+    onTertiary = PureWhite,
+    tertiaryContainer = AmberSoft,
+    onTertiaryContainer = AmberWarn,
+    background = PaperWhite,
+    onBackground = InkPrimary,
+    surface = PureWhite,
+    onSurface = InkPrimary,
+    surfaceVariant = WarmSurface,
+    onSurfaceVariant = InkSecondary,
+    outline = HairlineLight,
+    outlineVariant = HairlineLight,
+    error = SignalCrimsonDark,
+    onError = PureWhite
 )
 
 @Composable
@@ -34,7 +34,7 @@ fun Qwen4BitTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = BareMetalDarkColorScheme,
+        colorScheme = EditorialWhiteColorScheme,
         typography = AppTypography,
         content = content
     )

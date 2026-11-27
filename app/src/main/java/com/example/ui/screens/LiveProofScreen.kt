@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,7 +30,6 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -54,28 +52,32 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.engine.EnginePath
 import com.example.engine.QuantFormat
 import com.example.ui.components.LiveDecodeSparkline
-import com.example.ui.theme.BoneWhite
-import com.example.ui.theme.CarbonElevated
-import com.example.ui.theme.CarbonHairline
-import com.example.ui.theme.CarbonSurface
-import com.example.ui.theme.ElectricCyan
-import com.example.ui.theme.ElectricCyanContainer
-import com.example.ui.theme.ObsidianBg
-import com.example.ui.theme.PhosphorGreen
-import com.example.ui.theme.PhosphorGreenContainer
+import com.example.ui.theme.AmberWarn
+import com.example.ui.theme.CyanSoft
+import com.example.ui.theme.CyanTech
+import com.example.ui.theme.EmeraldPass
+import com.example.ui.theme.HairlineLight
+import com.example.ui.theme.InkMuted
+import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.InkSecondary
+import com.example.ui.theme.PaperWhite
+import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonBright
-import com.example.ui.theme.SignalCrimsonContainer
-import com.example.ui.theme.SlateDim
-import com.example.ui.theme.SlateMuted
-import com.example.ui.theme.TelemetryAmber
-import com.example.ui.theme.TelemetryAmberContainer
+import com.example.ui.theme.SignalCrimsonDark
+import com.example.ui.theme.SignalCrimsonSoft
+import com.example.ui.theme.SignalCrimsonTint
+import com.example.ui.theme.TerminalAmber
+import com.example.ui.theme.TerminalBg
+import com.example.ui.theme.TerminalCyan
+import com.example.ui.theme.TerminalGreen
+import com.example.ui.theme.TerminalRed
+import com.example.ui.theme.TerminalText
+import com.example.ui.theme.WarmSurface
 import com.example.viewmodel.BenchmarkUiState
 import kotlin.math.roundToInt
 
@@ -93,16 +95,14 @@ fun LiveProofScreen(
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .background(PaperWhite),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // 1. Swiss Bare-Metal Hero Banner (evoking the 24 KB AI OS PDF cover)
-        item {
-            SiliconHeroHeader(state = state)
-        }
+        item { SiliconHeroHeader(state = state) }
 
-        // 2. Dual Target Proof Cards: 400 tok/s Prefill & 50 tok/s Decode
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -139,7 +139,6 @@ fun LiveProofScreen(
             }
         }
 
-        // 3. Live DRAM Roofline & 4-Bit Accuracy Strip
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -153,26 +152,25 @@ fun LiveProofScreen(
                     } else {
                         "Raw LPDDR bandwidth"
                     },
-                    accent = ElectricCyan,
+                    accent = CyanTech,
                     modifier = Modifier.weight(1f)
                 )
                 MiniStatChip(
                     label = "4-BIT FIDELITY",
                     value = state.accuracy?.let { "${"%.4f".format(it.q4CosineSimilarity)} cos" } ?: "Verifying...",
                     caption = state.accuracy?.let { "3.56x vs BF16 • err ${"%.3f".format(it.q4MaxAbsError)}" } ?: "FP32 ref check",
-                    accent = PhosphorGreen,
+                    accent = EmeraldPass,
                     modifier = Modifier.weight(1f)
                 )
             }
         }
 
-        // 4. Primary Run / Stop CTA + Progress Indicator
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (state.isRunning) {
                     Button(
                         onClick = onStop,
-                        colors = ButtonDefaults.buttonColors(containerColor = TelemetryAmber, contentColor = ObsidianBg),
+                        colors = ButtonDefaults.buttonColors(containerColor = AmberWarn, contentColor = PureWhite),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -192,13 +190,13 @@ fun LiveProofScreen(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = SignalCrimsonBright,
-                        trackColor = CarbonHairline
+                        color = SignalCrimson,
+                        trackColor = HairlineLight
                     )
                 } else {
                     Button(
                         onClick = onRunProof,
-                        colors = ButtonDefaults.buttonColors(containerColor = SignalCrimson, contentColor = BoneWhite),
+                        colors = ButtonDefaults.buttonColors(containerColor = SignalCrimson, contentColor = PureWhite),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -216,7 +214,6 @@ fun LiveProofScreen(
             }
         }
 
-        // 5. Real-Time Streaming Token Waveform Sparkline
         item {
             LiveDecodeSparkline(
                 samples = state.decodeHistoryTps,
@@ -225,7 +222,6 @@ fun LiveProofScreen(
             )
         }
 
-        // 6. Custom Kernel Tuning Controls (4-bit vs 8-bit, Custom vs Stock MNN, Big Cores, Prefetch)
         item {
             KernelConfigPanel(
                 state = state,
@@ -238,10 +234,7 @@ fun LiveProofScreen(
             )
         }
 
-        // 7. Bare-Metal Terminal Output (styled after Page 6 `asm-llm>` console)
-        item {
-            BareMetalTerminalCard(lines = state.consoleLines)
-        }
+        item { BareMetalTerminalCard(lines = state.consoleLines) }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
     }
@@ -258,7 +251,7 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
             .clip(RoundedCornerShape(18.dp))
             .background(
                 Brush.linearGradient(
-                    colors = listOf(Color(0xFF991B1B), SignalCrimson, Color(0xFF5A0B0E))
+                    colors = listOf(SignalCrimson, SignalCrimsonDark)
                 )
             )
             .padding(16.dp)
@@ -270,27 +263,18 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(
-                        imageVector = Icons.Filled.Memory,
-                        contentDescription = "Silicon chip",
-                        tint = BoneWhite,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = "QWEN 3.5 0.8B • CUSTOM 4-BIT",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = BoneWhite
-                    )
+                    Icon(Icons.Filled.Memory, contentDescription = "Silicon chip", tint = PureWhite, modifier = Modifier.size(18.dp))
+                    Text("QWEN 3.5 0.8B • CUSTOM 4-BIT", style = MaterialTheme.typography.labelLarge, color = PureWhite)
                 }
                 Box(
                     modifier = Modifier
-                        .background(ObsidianBg.copy(alpha = 0.72f), RoundedCornerShape(999.dp))
+                        .background(PureWhite, RoundedCornerShape(999.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = if (caps?.isNativeLoaded == true) "NATIVE C++ METAL" else "JVM FALLBACK",
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (caps?.isNativeLoaded == true) PhosphorGreen else TelemetryAmber
+                        color = if (caps?.isNativeLoaded == true) EmeraldPass else AmberWarn
                     )
                 }
             }
@@ -298,62 +282,44 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
             Text(
                 text = hw?.socName ?: "Probing Android SoC...",
                 style = MaterialTheme.typography.headlineMedium,
-                color = BoneWhite
+                color = PureWhite
             )
 
             Text(
-                text = buildString {
-                    append(hw?.topologySummary ?: "Detecting cores...")
-                    append(" • ")
-                    append(caps?.activeKernelName ?: "Init")
-                },
+                text = "${hw?.topologySummary ?: "Detecting cores..."} • ${caps?.activeKernelName ?: "Init"}",
                 style = MaterialTheme.typography.bodySmall,
-                color = BoneWhite.copy(alpha = 0.90f)
+                color = PureWhite.copy(alpha = 0.92f)
             )
 
-            // Live ISA Extension Badges
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                IsaBadge("ABI: ${caps?.arch ?: "..." }", active = true)
-                IsaBadge("4-BIT Q4_0", active = true)
-                if (caps?.hasNeon == true) IsaBadge("NEON", active = true)
-                if (caps?.hasSdot == true) IsaBadge("SDOT", active = true)
-                if (caps?.hasI8mm == true) IsaBadge("I8MM", active = true)
-                if (caps?.hasFp16 == true) IsaBadge("FP16", active = true)
-                if (caps?.hasAvx2 == true) IsaBadge("AVX2", active = true)
-                if (caps?.hasFma == true) IsaBadge("FMA", active = true)
-                hw?.let {
-                    IsaBadge("RAM: ${it.availRamMb}M free", active = it.availRamMb >= 600)
-                }
+                IsaBadge("ABI: ${caps?.arch ?: "..."}")
+                IsaBadge("4-BIT Q4_0")
+                if (caps?.hasNeon == true) IsaBadge("NEON")
+                if (caps?.hasSdot == true) IsaBadge("SDOT")
+                if (caps?.hasI8mm == true) IsaBadge("I8MM")
+                if (caps?.hasFp16 == true) IsaBadge("FP16")
+                if (caps?.hasAvx2 == true) IsaBadge("AVX2")
+                if (caps?.hasFma == true) IsaBadge("FMA")
+                hw?.let { IsaBadge("RAM: ${it.availRamMb}M free") }
             }
         }
     }
 }
 
 @Composable
-private fun IsaBadge(text: String, active: Boolean) {
+private fun IsaBadge(text: String) {
     Box(
         modifier = Modifier
-            .background(
-                color = if (active) ObsidianBg.copy(alpha = 0.55f) else ObsidianBg.copy(alpha = 0.25f),
-                shape = RoundedCornerShape(6.dp)
-            )
-            .border(
-                width = 1.dp,
-                color = if (active) BoneWhite.copy(alpha = 0.35f) else BoneWhite.copy(alpha = 0.15f),
-                shape = RoundedCornerShape(6.dp)
-            )
+            .background(PureWhite.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
+            .border(1.dp, PureWhite.copy(alpha = 0.38f), RoundedCornerShape(6.dp))
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = BoneWhite
-        )
+        Text(text = text, style = MaterialTheme.typography.labelSmall, color = PureWhite)
     }
 }
 
@@ -369,19 +335,19 @@ private fun TargetGaugeCard(
     val hasResult = measuredValue > 0.01
     val passed = measuredValue >= targetValue
     val statusColor = when {
-        !hasResult -> SlateMuted
-        passed -> PhosphorGreen
-        measuredValue >= targetValue * 0.7 -> TelemetryAmber
-        else -> SignalCrimsonBright
+        !hasResult -> InkMuted
+        passed -> EmeraldPass
+        measuredValue >= targetValue * 0.7 -> AmberWarn
+        else -> SignalCrimson
     }
     val ratio = (measuredValue / targetValue).toFloat().coerceIn(0f, 1f)
 
     Column(
         modifier = modifier
-            .background(CarbonSurface, RoundedCornerShape(16.dp))
+            .background(PureWhite, RoundedCornerShape(16.dp))
             .border(
                 width = 1.dp,
-                color = if (hasResult && passed) PhosphorGreen.copy(alpha = 0.6f) else CarbonHairline,
+                color = if (hasResult && passed) EmeraldPass.copy(alpha = 0.6f) else HairlineLight,
                 shape = RoundedCornerShape(16.dp)
             )
             .padding(14.dp),
@@ -392,7 +358,7 @@ private fun TargetGaugeCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = title, style = MaterialTheme.typography.labelLarge, color = SlateMuted)
+            Text(text = title, style = MaterialTheme.typography.labelLarge, color = InkSecondary)
             Icon(
                 imageVector = when {
                     !hasResult -> Icons.Filled.Speed
@@ -409,12 +375,12 @@ private fun TargetGaugeCard(
             Text(
                 text = if (hasResult) "${"%.1f".format(measuredValue)}" else "--.-",
                 style = MaterialTheme.typography.displaySmall,
-                color = if (hasResult) statusColor else BoneWhite
+                color = if (hasResult) statusColor else InkPrimary
             )
             Text(
                 text = "t/s",
                 style = MaterialTheme.typography.labelMedium,
-                color = SlateMuted,
+                color = InkMuted,
                 modifier = Modifier.padding(bottom = 5.dp)
             )
         }
@@ -426,7 +392,7 @@ private fun TargetGaugeCard(
                 .height(6.dp)
                 .clip(RoundedCornerShape(3.dp)),
             color = statusColor,
-            trackColor = CarbonHairline
+            trackColor = WarmSurface
         )
 
         Text(
@@ -441,7 +407,7 @@ private fun TargetGaugeCard(
         Text(
             text = subMetric,
             style = MaterialTheme.typography.bodySmall,
-            color = SlateMuted,
+            color = InkSecondary,
             maxLines = 1
         )
     }
@@ -457,14 +423,14 @@ private fun MiniStatChip(
 ) {
     Column(
         modifier = modifier
-            .background(CarbonSurface, RoundedCornerShape(14.dp))
-            .border(1.dp, CarbonHairline, RoundedCornerShape(14.dp))
+            .background(PureWhite, RoundedCornerShape(14.dp))
+            .border(1.dp, HairlineLight, RoundedCornerShape(14.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
-        Text(text = label, style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+        Text(text = label, style = MaterialTheme.typography.labelSmall, color = InkMuted)
         Text(text = value, style = MaterialTheme.typography.titleMedium, color = accent)
-        Text(text = caption, style = MaterialTheme.typography.labelSmall, color = SlateDim, maxLines = 1)
+        Text(text = caption, style = MaterialTheme.typography.labelSmall, color = InkSecondary, maxLines = 1)
     }
 }
 
@@ -483,40 +449,31 @@ private fun KernelConfigPanel(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(CarbonSurface, RoundedCornerShape(16.dp))
-            .border(1.dp, CarbonHairline, RoundedCornerShape(16.dp))
+            .background(PureWhite, RoundedCornerShape(16.dp))
+            .border(1.dp, HairlineLight, RoundedCornerShape(16.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Filled.Tune, contentDescription = "Kernel controls", tint = SignalCrimson, modifier = Modifier.size(18.dp))
-            Text(text = "CUSTOM ENGINE PARAMETERS", style = MaterialTheme.typography.labelLarge, color = BoneWhite)
+            Text(text = "CUSTOM ENGINE PARAMETERS", style = MaterialTheme.typography.labelLarge, color = InkPrimary)
         }
 
-        // Quantization selector (4-bit Q4_0 vs Q4_K vs 8-bit Q8_0)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(text = "WEIGHT QUANTIZATION (4-BIT REQUIRED FOR 50 TOK/S)", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Text("WEIGHT QUANTIZATION (4-BIT REQUIRED FOR 50 TOK/S)", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 QuantFormat.entries.forEach { q ->
                     val selected = state.selectedQuant == q
                     FilterChip(
                         selected = selected,
                         onClick = { onSelectQuant(q) },
                         enabled = !state.isRunning,
-                        label = {
-                            Text(
-                                text = q.shortName.substringBefore(" "),
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        },
+                        label = { Text(q.shortName.substringBefore(" "), style = MaterialTheme.typography.labelMedium) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = SignalCrimsonContainer,
-                            selectedLabelColor = BoneWhite,
-                            containerColor = CarbonElevated,
-                            labelColor = SlateMuted
+                            selectedContainerColor = SignalCrimsonSoft,
+                            selectedLabelColor = SignalCrimsonDark,
+                            containerColor = WarmSurface,
+                            labelColor = InkSecondary
                         ),
                         modifier = Modifier
                             .weight(1f)
@@ -526,19 +483,15 @@ private fun KernelConfigPanel(
                 }
             }
             Text(
-                text = "${state.selectedQuant.shortName}: ${state.selectedQuant.subtitle} (${"%.1f".format(state.selectedQuant.activeWeightMb)} MB active / ${"%.0f".format(state.selectedQuant.totalModelMb)} MB file)",
+                text = "${state.selectedQuant.shortName}: ${state.selectedQuant.subtitle} (${"%.1f".format(state.selectedQuant.activeWeightMb)} MB active)",
                 style = MaterialTheme.typography.bodySmall,
-                color = ElectricCyan
+                color = CyanTech
             )
         }
 
-        // Engine Path Toggle (Custom Fused vs Stock MNN-Style)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(text = "EXECUTION ENGINE PATH", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Text("EXECUTION ENGINE PATH", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 EnginePath.entries.forEach { path ->
                     val selected = state.selectedPath == path
                     Box(
@@ -546,10 +499,10 @@ private fun KernelConfigPanel(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (selected) SignalCrimsonContainer else CarbonElevated)
+                            .background(if (selected) SignalCrimsonTint else WarmSurface)
                             .border(
                                 width = 1.dp,
-                                color = if (selected) SignalCrimson else CarbonHairline,
+                                color = if (selected) SignalCrimson else HairlineLight,
                                 shape = RoundedCornerShape(10.dp)
                             )
                             .clickable(enabled = !state.isRunning) { onSelectPath(path) }
@@ -560,30 +513,21 @@ private fun KernelConfigPanel(
                         Text(
                             text = path.shortName,
                             style = MaterialTheme.typography.labelMedium,
-                            color = if (selected) BoneWhite else SlateMuted
+                            color = if (selected) SignalCrimsonDark else InkSecondary
                         )
                     }
                 }
             }
-            Text(
-                text = state.selectedPath.detail,
-                style = MaterialTheme.typography.bodySmall,
-                color = SlateMuted
-            )
+            Text(text = state.selectedPath.detail, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
         }
 
-        // Thread count slider + Big-Core Affinity preset
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "WORKER THREADS: ${state.threadCount} / $maxCores",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = BoneWhite
-                )
+                Text("WORKER THREADS: ${state.threadCount} / $maxCores", style = MaterialTheme.typography.labelMedium, color = InkPrimary)
                 OutlinedButton(
                     onClick = onApplyBigCorePreset,
                     enabled = !state.isRunning,
@@ -592,13 +536,9 @@ private fun KernelConfigPanel(
                         .heightIn(min = 36.dp)
                         .testTag("big_core_preset_button")
                 ) {
-                    Icon(Icons.Filled.Bolt, contentDescription = "Big cores", tint = TelemetryAmber, modifier = Modifier.size(14.dp))
+                    Icon(Icons.Filled.Bolt, contentDescription = "Big cores", tint = AmberWarn, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "Big Cores (${state.hardware?.bigCoreCount ?: 2})",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TelemetryAmber
-                    )
+                    Text("Big Cores (${state.hardware?.bigCoreCount ?: 2})", style = MaterialTheme.typography.labelSmall, color = AmberWarn)
                 }
             }
             Slider(
@@ -610,20 +550,19 @@ private fun KernelConfigPanel(
                 colors = SliderDefaults.colors(
                     thumbColor = SignalCrimson,
                     activeTrackColor = SignalCrimson,
-                    inactiveTrackColor = CarbonHairline
+                    inactiveTrackColor = HairlineLight
                 ),
                 modifier = Modifier.testTag("threads_slider")
             )
         }
 
-        // Prefill Batch Size + Prefetch Toggle
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("PREFILL BATCH (TOKENS)", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+                Text("PREFILL BATCH (TOKENS)", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(32, 64, 128, 256).forEach { b ->
@@ -631,31 +570,27 @@ private fun KernelConfigPanel(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (selected) ElectricCyanContainer else CarbonElevated)
-                                .border(1.dp, if (selected) ElectricCyan else CarbonHairline, RoundedCornerShape(8.dp))
+                                .background(if (selected) CyanSoft else WarmSurface)
+                                .border(1.dp, if (selected) CyanTech else HairlineLight, RoundedCornerShape(8.dp))
                                 .clickable(enabled = !state.isRunning) { onSetPrefillBatch(b) }
                                 .padding(horizontal = 10.dp, vertical = 8.dp)
                                 .testTag("batch_chip_$b")
                         ) {
-                            Text(
-                                text = "$b",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (selected) ElectricCyan else SlateMuted
-                            )
+                            Text("$b", style = MaterialTheme.typography.labelMedium, color = if (selected) CyanTech else InkSecondary)
                         }
                     }
                 }
             }
 
             Column(horizontalAlignment = Alignment.End) {
-                Text("PREFETCH", style = MaterialTheme.typography.labelSmall, color = SlateMuted)
+                Text("PREFETCH", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
                 Switch(
                     checked = state.usePrefetch,
                     onCheckedChange = onTogglePrefetch,
                     enabled = !state.isRunning,
                     colors = SwitchDefaults.colors(
-                        checkedThumbColor = BoneWhite,
-                        checkedTrackColor = PhosphorGreen
+                        checkedThumbColor = PureWhite,
+                        checkedTrackColor = EmeraldPass
                     ),
                     modifier = Modifier.testTag("prefetch_switch")
                 )
@@ -669,8 +604,7 @@ private fun BareMetalTerminalCard(lines: List<String>) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF050608), RoundedCornerShape(14.dp))
-            .border(1.dp, CarbonHairline, RoundedCornerShape(14.dp))
+            .background(TerminalBg, RoundedCornerShape(14.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -680,34 +614,22 @@ private fun BareMetalTerminalCard(lines: List<String>) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Icons.Filled.Terminal, contentDescription = "Console", tint = PhosphorGreen, modifier = Modifier.size(16.dp))
-                Text(
-                    text = stringResource(R.string.label_live_console),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = PhosphorGreen
-                )
+                Icon(Icons.Filled.Terminal, contentDescription = "Console", tint = TerminalGreen, modifier = Modifier.size(16.dp))
+                Text(stringResource(R.string.label_live_console), style = MaterialTheme.typography.labelMedium, color = TerminalGreen)
             }
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .background(PhosphorGreen, CircleShape)
-            )
+            Box(modifier = Modifier.size(8.dp).background(TerminalGreen, CircleShape))
         }
         Spacer(modifier = Modifier.height(4.dp))
         lines.takeLast(14).forEach { line ->
             val color = when {
-                line.startsWith("===") || line.startsWith("qwen4-asm>") -> SignalCrimsonBright
-                line.contains("PASS") || line.startsWith("VERIFY") -> PhosphorGreen
-                line.startsWith("[roofline]") || line.startsWith("KERNEL") -> ElectricCyan
-                line.startsWith("[prefill]") || line.startsWith("[A/B]") -> TelemetryAmber
-                line.startsWith("[error]") -> SignalCrimsonBright
-                else -> BoneWhite.copy(alpha = 0.88f)
+                line.startsWith("===") || line.startsWith("qwen4-asm>") -> TerminalRed
+                line.contains("PASS") || line.startsWith("VERIFY") -> TerminalGreen
+                line.startsWith("[roofline]") || line.startsWith("KERNEL") -> TerminalCyan
+                line.startsWith("[prefill]") || line.startsWith("[A/B]") -> TerminalAmber
+                line.startsWith("[error]") -> TerminalRed
+                else -> TerminalText.copy(alpha = 0.9f)
             }
-            Text(
-                text = line,
-                style = MaterialTheme.typography.labelSmall,
-                color = color
-            )
+            Text(text = line, style = MaterialTheme.typography.labelSmall, color = color)
         }
     }
 }
