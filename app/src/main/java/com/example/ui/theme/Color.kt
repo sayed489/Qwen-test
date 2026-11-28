@@ -2,34 +2,35 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Crisp Swiss Editorial White Theme (inspired by Pages 2-8 of the 24KB AI OS PDF)
-val PaperWhite = Color(0xFFFAF8F5)
+// Clean Pure White & Graphite / Technical Cobalt Theme (ZERO RED ANYWHERE)
+val PaperWhite = Color(0xFFF8FAFC)
 val PureWhite = Color(0xFFFFFFFF)
-val WarmSurface = Color(0xFFF3EFEA)
-val HairlineLight = Color(0xFFE5DFD7)
+val WarmSurface = Color(0xFFF1F5F9)
+val HairlineLight = Color(0xFFE2E8F0)
 
-val InkPrimary = Color(0xFF111318)
-val InkSecondary = Color(0xFF4B5260)
-val InkMuted = Color(0xFF7B8394)
+val InkPrimary = Color(0xFF0F172A)
+val InkSecondary = Color(0xFF475569)
+val InkMuted = Color(0xFF94A3B8)
 
-val SignalCrimson = Color(0xFFDC2626)
-val SignalCrimsonDark = Color(0xFFB91C1C)
-val SignalCrimsonSoft = Color(0xFFFEE2E2)
-val SignalCrimsonTint = Color(0xFFFEF2F2)
+// Primary Accent: Technical Cobalt Blue (clean, crisp, zero red)
+val CobaltAccent = Color(0xFF2563EB)
+val CobaltDark = Color(0xFF1D4ED8)
+val CobaltSoft = Color(0xFFDBEAFE)
+val CobaltTint = Color(0xFFEFF6FF)
 
-val EmeraldPass = Color(0xFF15803D)
-val EmeraldSoft = Color(0xFFDCFCE7)
+val EmeraldPass = Color(0xFF059669)
+val EmeraldSoft = Color(0xFFD1FAE5)
 
-val AmberWarn = Color(0xFFB45309)
+val AmberWarn = Color(0xFFD97706)
 val AmberSoft = Color(0xFFFEF3C7)
 
-val CyanTech = Color(0xFF0369A1)
+val CyanTech = Color(0xFF0284C7)
 val CyanSoft = Color(0xFFE0F2FE)
 
-// High-contrast terminal block accents (kept crisp dark inside terminal/code cards)
-val TerminalBg = Color(0xFF14171F)
-val TerminalText = Color(0xFFF5F2EB)
-val TerminalGreen = Color(0xFF4ADE80)
-val TerminalRed = Color(0xFFF87171)
+// High-contrast monochrome slate terminal block
+val TerminalBg = Color(0xFF0F172A)
+val TerminalText = Color(0xFFF8FAFC)
+val TerminalGreen = Color(0xFF34D399)
+val TerminalBlue = Color(0xFF60A5FA)
 val TerminalCyan = Color(0xFF38BDF8)
 val TerminalAmber = Color(0xFFFBBF24)

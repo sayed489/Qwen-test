@@ -54,14 +54,14 @@ import com.example.ui.screens.BlueprintScreen
 import com.example.ui.screens.ChatScreen
 import com.example.ui.screens.CompareMnnScreen
 import com.example.ui.screens.LiveProofScreen
+import com.example.ui.theme.CobaltAccent
+import com.example.ui.theme.CobaltSoft
 import com.example.ui.theme.HairlineLight
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.PaperWhite
 import com.example.ui.theme.PureWhite
 import com.example.ui.theme.Qwen4BitTheme
-import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonSoft
 import com.example.viewmodel.BenchmarkViewModel
 
 private enum class LabTab(
@@ -140,9 +140,9 @@ private fun Qwen4BitApp(
                                         )
                                     },
                                     colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = SignalCrimson,
-                                        selectedTextColor = SignalCrimson,
-                                        indicatorColor = SignalCrimsonSoft,
+                                        selectedIconColor = CobaltAccent,
+                                        selectedTextColor = CobaltAccent,
+                                        indicatorColor = CobaltSoft,
                                         unselectedIconColor = InkSecondary,
                                         unselectedTextColor = InkSecondary
                                     ),
@@ -179,9 +179,9 @@ private fun Qwen4BitApp(
                                 },
                                 label = { Text(label, style = MaterialTheme.typography.labelSmall) },
                                 colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = SignalCrimson,
-                                    selectedTextColor = SignalCrimson,
-                                    indicatorColor = SignalCrimsonSoft,
+                                    selectedIconColor = CobaltAccent,
+                                    selectedTextColor = CobaltAccent,
+                                    indicatorColor = CobaltSoft,
                                     unselectedIconColor = InkSecondary,
                                     unselectedTextColor = InkSecondary
                                 ),
@@ -202,9 +202,13 @@ private fun Qwen4BitApp(
                     when (currentTab) {
                         LabTab.CHAT -> ChatScreen(
                             state = state,
-                            onSendPrompt = viewModel::sendChatPrompt,
-                            onStop = viewModel::stopBenchmark,
-                            onInspectLocalModel = viewModel::inspectLocalModelUri,
+                            onSelectBackend = viewModel::selectBackend,
+                            onDownloadModel = viewModel::downloadAndLoadModel,
+                            onCancelDownload = viewModel::cancelDownload,
+                            onImportLocalModel = viewModel::importLocalModel,
+                            onSendPrompt = viewModel::sendRealChatMessage,
+                            onStopChat = viewModel::stopRealChat,
+                            onResetChat = viewModel::resetRealChat,
                             modifier = contentModifier
                         )
                         LabTab.LIVE_PROOF -> LiveProofScreen(

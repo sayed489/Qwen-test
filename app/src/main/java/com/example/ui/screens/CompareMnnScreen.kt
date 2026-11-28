@@ -43,6 +43,9 @@ import com.example.ui.components.HorizontalMetricBars
 import com.example.ui.components.SiliconRooflinePlot
 import com.example.ui.theme.AmberSoft
 import com.example.ui.theme.AmberWarn
+import com.example.ui.theme.CobaltAccent
+import com.example.ui.theme.CobaltDark
+import com.example.ui.theme.CobaltSoft
 import com.example.ui.theme.CyanTech
 import com.example.ui.theme.EmeraldPass
 import com.example.ui.theme.EmeraldSoft
@@ -51,9 +54,6 @@ import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.PaperWhite
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonDark
-import com.example.ui.theme.SignalCrimsonSoft
 import com.example.ui.theme.WarmSurface
 import com.example.viewmodel.AbComparisonResult
 import com.example.viewmodel.BenchmarkUiState
@@ -112,13 +112,13 @@ fun CompareMnnScreen(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = SignalCrimson,
+                        color = CobaltAccent,
                         trackColor = HairlineLight
                     )
                 } else {
                     Button(
                         onClick = onRunAbCompare,
-                        colors = ButtonDefaults.buttonColors(containerColor = SignalCrimson, contentColor = PureWhite),
+                        colors = ButtonDefaults.buttonColors(containerColor = CobaltAccent, contentColor = PureWhite),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -171,7 +171,7 @@ fun CompareMnnScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(Icons.Filled.CompareArrows, contentDescription = null, tint = SignalCrimson, modifier = Modifier.size(28.dp))
+                        Icon(Icons.Filled.CompareArrows, contentDescription = null, tint = CobaltAccent, modifier = Modifier.size(28.dp))
                         Text("No A/B run yet on this device", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
                         Text(
                             text = "Tap RUN CUSTOM vs STOCK MNN above to execute real head-to-head Q4_0, Q8_0, and unfused dequant kernels on your CPU.",
@@ -213,7 +213,7 @@ fun CompareMnnScreen(
 private fun SpeedupHeadlineRow(ab: AbComparisonResult) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SpeedupPill("DECODE vs MNN", "${"%.2f".format(ab.decodeSpeedupVsMnn)}x", "Fused Q4 gain", EmeraldSoft, EmeraldPass, Modifier.weight(1f))
-        SpeedupPill("PREFILL vs MNN", "${"%.2f".format(ab.prefillSpeedupVsMnn)}x", "8-tok tile gain", SignalCrimsonSoft, SignalCrimsonDark, Modifier.weight(1f))
+        SpeedupPill("PREFILL vs MNN", "${"%.2f".format(ab.prefillSpeedupVsMnn)}x", "4x8 tile gain", CobaltSoft, CobaltDark, Modifier.weight(1f))
         SpeedupPill("4-BIT vs 8-BIT", "${"%.2f".format(ab.q4VsQ8DecodeGain)}x", "Q4_0 vs Q8_0", AmberSoft, AmberWarn, Modifier.weight(1f))
     }
 }
@@ -259,7 +259,7 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Memory, contentDescription = null, tint = if (hitsGoal) EmeraldPass else SignalCrimson, modifier = Modifier.size(18.dp))
+                Icon(Icons.Filled.Memory, contentDescription = null, tint = if (hitsGoal) EmeraldPass else CobaltAccent, modifier = Modifier.size(18.dp))
                 Column {
                     Text(text = soc.name, style = MaterialTheme.typography.titleMedium, color = InkPrimary)
                     Text(text = "${soc.tier} • ${soc.ramSpec}", style = MaterialTheme.typography.labelSmall, color = InkSecondary)
@@ -271,7 +271,7 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
                         color = when {
                             hitsGoal -> EmeraldSoft
                             nearGoal -> AmberSoft
-                            else -> SignalCrimsonSoft
+                            else -> WarmSurface
                         },
                         shape = RoundedCornerShape(6.dp)
                     )
@@ -287,7 +287,7 @@ private fun BudgetSocCard(soc: LowBudgetSocProfile) {
                     color = when {
                         hitsGoal -> EmeraldPass
                         nearGoal -> AmberWarn
-                        else -> SignalCrimsonDark
+                        else -> InkSecondary
                     }
                 )
             }

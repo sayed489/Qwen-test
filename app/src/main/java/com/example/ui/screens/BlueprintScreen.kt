@@ -33,6 +33,9 @@ import androidx.compose.ui.unit.dp
 import com.example.engine.PdfMappingItem
 import com.example.engine.SoCReferenceData
 import com.example.ui.theme.AmberWarn
+import com.example.ui.theme.CobaltAccent
+import com.example.ui.theme.CobaltDark
+import com.example.ui.theme.CobaltTint
 import com.example.ui.theme.CyanTech
 import com.example.ui.theme.EmeraldPass
 import com.example.ui.theme.HairlineLight
@@ -40,9 +43,6 @@ import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.PaperWhite
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonDark
-import com.example.ui.theme.SignalCrimsonTint
 import com.example.ui.theme.TerminalBg
 import com.example.ui.theme.TerminalGreen
 import com.example.ui.theme.TerminalText
@@ -63,17 +63,17 @@ fun BlueprintScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SignalCrimsonTint, RoundedCornerShape(16.dp))
-                    .border(1.dp, SignalCrimson.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                    .background(CobaltTint, RoundedCornerShape(16.dp))
+                    .border(1.dp, CobaltAccent.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Filled.MenuBook, contentDescription = null, tint = SignalCrimsonDark, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.MenuBook, contentDescription = null, tint = CobaltDark, modifier = Modifier.size(20.dp))
                     Text(
                         text = "FROM 24 KB AI OS PDF -> ANDROID ARM64",
                         style = MaterialTheme.typography.labelLarge,
-                        color = SignalCrimsonDark
+                        color = CobaltDark
                     )
                 }
                 Text(
@@ -93,7 +93,7 @@ fun BlueprintScreen(
 
         item {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Architecture, contentDescription = null, tint = SignalCrimson, modifier = Modifier.size(18.dp))
+                Icon(Icons.Filled.Architecture, contentDescription = null, tint = CobaltAccent, modifier = Modifier.size(18.dp))
                 Text("6 CUSTOM KERNEL TRICKS (NO RAW STOCK MNN)", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
             }
         }
@@ -149,7 +149,7 @@ private fun QuantizationBudgetTable() {
             color = InkSecondary
         )
         TableRow("FORMAT", "ACTIVE/TOK", "BW FOR 50 T/S", "BUDGET PHONE?", isHeader = true)
-        TableRow("BF16 (16b)", "1,048 MB", "52.4 GB/s", "NO (Flagship)", valueColor = SignalCrimson)
+        TableRow("BF16 (16b)", "1,048 MB", "52.4 GB/s", "NO (Flagship)", valueColor = InkSecondary)
         TableRow("Q8_0 (8.5b)", "557 MB", "27.9 GB/s", "NO (LPDDR5X)", valueColor = AmberWarn)
         TableRow("Q4_K (4.6b)", "303 MB", "15.2 GB/s", "YES (LPDDR4X)", valueColor = EmeraldPass)
         TableRow("Q4_0 (4.5b)", "295 MB", "14.8 GB/s", "YES (Target!)", valueColor = EmeraldPass)
@@ -192,7 +192,7 @@ private fun MappingCard(item: PdfMappingItem) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(
                 modifier = Modifier
-                    .background(SignalCrimson, RoundedCornerShape(6.dp))
+                    .background(CobaltAccent, RoundedCornerShape(6.dp))
                     .padding(horizontal = 7.dp, vertical = 2.dp)
             ) {
                 Text(text = item.index, style = MaterialTheme.typography.labelSmall, color = PureWhite)

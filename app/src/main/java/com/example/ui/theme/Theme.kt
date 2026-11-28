@@ -4,19 +4,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val EditorialWhiteColorScheme = lightColorScheme(
-    primary = SignalCrimson,
+private val CleanWhiteColorScheme = lightColorScheme(
+    primary = CobaltAccent,
     onPrimary = PureWhite,
-    primaryContainer = SignalCrimsonSoft,
-    onPrimaryContainer = SignalCrimsonDark,
+    primaryContainer = CobaltSoft,
+    onPrimaryContainer = CobaltDark,
     secondary = EmeraldPass,
     onSecondary = PureWhite,
     secondaryContainer = EmeraldSoft,
     onSecondaryContainer = EmeraldPass,
-    tertiary = AmberWarn,
+    tertiary = CyanTech,
     onTertiary = PureWhite,
-    tertiaryContainer = AmberSoft,
-    onTertiaryContainer = AmberWarn,
+    tertiaryContainer = CyanSoft,
+    onTertiaryContainer = CyanTech,
     background = PaperWhite,
     onBackground = InkPrimary,
     surface = PureWhite,
@@ -25,7 +25,7 @@ private val EditorialWhiteColorScheme = lightColorScheme(
     onSurfaceVariant = InkSecondary,
     outline = HairlineLight,
     outlineVariant = HairlineLight,
-    error = SignalCrimsonDark,
+    error = InkPrimary,
     onError = PureWhite
 )
 
@@ -34,7 +34,7 @@ fun Qwen4BitTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = EditorialWhiteColorScheme,
+        colorScheme = CleanWhiteColorScheme,
         typography = AppTypography,
         content = content
     )

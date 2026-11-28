@@ -58,6 +58,10 @@ import com.example.engine.EnginePath
 import com.example.engine.QuantFormat
 import com.example.ui.components.LiveDecodeSparkline
 import com.example.ui.theme.AmberWarn
+import com.example.ui.theme.CobaltAccent
+import com.example.ui.theme.CobaltDark
+import com.example.ui.theme.CobaltSoft
+import com.example.ui.theme.CobaltTint
 import com.example.ui.theme.CyanSoft
 import com.example.ui.theme.CyanTech
 import com.example.ui.theme.EmeraldPass
@@ -67,15 +71,11 @@ import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.PaperWhite
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.SignalCrimson
-import com.example.ui.theme.SignalCrimsonDark
-import com.example.ui.theme.SignalCrimsonSoft
-import com.example.ui.theme.SignalCrimsonTint
 import com.example.ui.theme.TerminalAmber
 import com.example.ui.theme.TerminalBg
+import com.example.ui.theme.TerminalBlue
 import com.example.ui.theme.TerminalCyan
 import com.example.ui.theme.TerminalGreen
-import com.example.ui.theme.TerminalRed
 import com.example.ui.theme.TerminalText
 import com.example.ui.theme.WarmSurface
 import com.example.viewmodel.BenchmarkUiState
@@ -116,7 +116,7 @@ fun LiveProofScreen(
                     subMetric = if (state.livePrefillMs > 0.0) {
                         "${"%.1f".format(state.livePrefillMs)} ms • ${"%.0f".format(state.livePrefillGops)} GOPS"
                     } else {
-                        "Batch ${state.prefillBatchTokens}t • 8x tile reuse"
+                        "Batch ${state.prefillBatchTokens}t • 4x8 tile (32x reuse)"
                     },
                     modifier = Modifier
                         .weight(1f)
@@ -190,13 +190,13 @@ fun LiveProofScreen(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = SignalCrimson,
+                        color = CobaltAccent,
                         trackColor = HairlineLight
                     )
                 } else {
                     Button(
                         onClick = onRunProof,
-                        colors = ButtonDefaults.buttonColors(containerColor = SignalCrimson, contentColor = PureWhite),
+                        colors = ButtonDefaults.buttonColors(containerColor = CobaltAccent, contentColor = PureWhite),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -251,9 +251,10 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
             .clip(RoundedCornerShape(18.dp))
             .background(
                 Brush.linearGradient(
-                    colors = listOf(SignalCrimson, SignalCrimsonDark)
+                    colors = listOf(PureWhite, CobaltTint)
                 )
             )
+            .border(1.dp, HairlineLight, RoundedCornerShape(18.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -263,12 +264,13 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(Icons.Filled.Memory, contentDescription = "Silicon chip", tint = PureWhite, modifier = Modifier.size(18.dp))
-                    Text("QWEN 3.5 0.8B • CUSTOM 4-BIT", style = MaterialTheme.typography.labelLarge, color = PureWhite)
+                    Icon(Icons.Filled.Memory, contentDescription = "Silicon chip", tint = CobaltAccent, modifier = Modifier.size(18.dp))
+                    Text("QWEN 3.5 0.8B • CUSTOM 4-BIT", style = MaterialTheme.typography.labelLarge, color = CobaltDark)
                 }
                 Box(
                     modifier = Modifier
                         .background(PureWhite, RoundedCornerShape(999.dp))
+                        .border(1.dp, HairlineLight, RoundedCornerShape(999.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
@@ -282,13 +284,13 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
             Text(
                 text = hw?.socName ?: "Probing Android SoC...",
                 style = MaterialTheme.typography.headlineMedium,
-                color = PureWhite
+                color = InkPrimary
             )
 
             Text(
                 text = "${hw?.topologySummary ?: "Detecting cores..."} • ${caps?.activeKernelName ?: "Init"}",
                 style = MaterialTheme.typography.bodySmall,
-                color = PureWhite.copy(alpha = 0.92f)
+                color = InkSecondary
             )
 
             Row(
@@ -299,6 +301,7 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
             ) {
                 IsaBadge("ABI: ${caps?.arch ?: "..."}")
                 IsaBadge("4-BIT Q4_0")
+                IsaBadge("PINNED POOL")
                 if (caps?.hasNeon == true) IsaBadge("NEON")
                 if (caps?.hasSdot == true) IsaBadge("SDOT")
                 if (caps?.hasI8mm == true) IsaBadge("I8MM")
@@ -315,11 +318,11 @@ private fun SiliconHeroHeader(state: BenchmarkUiState) {
 private fun IsaBadge(text: String) {
     Box(
         modifier = Modifier
-            .background(PureWhite.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
-            .border(1.dp, PureWhite.copy(alpha = 0.38f), RoundedCornerShape(6.dp))
+            .background(PureWhite, RoundedCornerShape(6.dp))
+            .border(1.dp, CobaltAccent.copy(alpha = 0.28f), RoundedCornerShape(6.dp))
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
-        Text(text = text, style = MaterialTheme.typography.labelSmall, color = PureWhite)
+        Text(text = text, style = MaterialTheme.typography.labelSmall, color = CobaltDark)
     }
 }
 
@@ -338,7 +341,7 @@ private fun TargetGaugeCard(
         !hasResult -> InkMuted
         passed -> EmeraldPass
         measuredValue >= targetValue * 0.7 -> AmberWarn
-        else -> SignalCrimson
+        else -> CobaltAccent
     }
     val ratio = (measuredValue / targetValue).toFloat().coerceIn(0f, 1f)
 
@@ -455,7 +458,7 @@ private fun KernelConfigPanel(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Filled.Tune, contentDescription = "Kernel controls", tint = SignalCrimson, modifier = Modifier.size(18.dp))
+            Icon(Icons.Filled.Tune, contentDescription = "Kernel controls", tint = CobaltAccent, modifier = Modifier.size(18.dp))
             Text(text = "CUSTOM ENGINE PARAMETERS", style = MaterialTheme.typography.labelLarge, color = InkPrimary)
         }
 
@@ -470,8 +473,8 @@ private fun KernelConfigPanel(
                         enabled = !state.isRunning,
                         label = { Text(q.shortName.substringBefore(" "), style = MaterialTheme.typography.labelMedium) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = SignalCrimsonSoft,
-                            selectedLabelColor = SignalCrimsonDark,
+                            selectedContainerColor = CobaltSoft,
+                            selectedLabelColor = CobaltDark,
                             containerColor = WarmSurface,
                             labelColor = InkSecondary
                         ),
@@ -499,10 +502,10 @@ private fun KernelConfigPanel(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (selected) SignalCrimsonTint else WarmSurface)
+                            .background(if (selected) CobaltTint else WarmSurface)
                             .border(
                                 width = 1.dp,
-                                color = if (selected) SignalCrimson else HairlineLight,
+                                color = if (selected) CobaltAccent else HairlineLight,
                                 shape = RoundedCornerShape(10.dp)
                             )
                             .clickable(enabled = !state.isRunning) { onSelectPath(path) }
@@ -513,7 +516,7 @@ private fun KernelConfigPanel(
                         Text(
                             text = path.shortName,
                             style = MaterialTheme.typography.labelMedium,
-                            color = if (selected) SignalCrimsonDark else InkSecondary
+                            color = if (selected) CobaltDark else InkSecondary
                         )
                     }
                 }
@@ -548,8 +551,8 @@ private fun KernelConfigPanel(
                 steps = (maxCores - 2).coerceAtLeast(0),
                 enabled = !state.isRunning,
                 colors = SliderDefaults.colors(
-                    thumbColor = SignalCrimson,
-                    activeTrackColor = SignalCrimson,
+                    thumbColor = CobaltAccent,
+                    activeTrackColor = CobaltAccent,
                     inactiveTrackColor = HairlineLight
                 ),
                 modifier = Modifier.testTag("threads_slider")
@@ -622,11 +625,11 @@ private fun BareMetalTerminalCard(lines: List<String>) {
         Spacer(modifier = Modifier.height(4.dp))
         lines.takeLast(14).forEach { line ->
             val color = when {
-                line.startsWith("===") || line.startsWith("qwen4-asm>") -> TerminalRed
+                line.startsWith("===") || line.startsWith("qwen4-asm>") -> TerminalBlue
                 line.contains("PASS") || line.startsWith("VERIFY") -> TerminalGreen
                 line.startsWith("[roofline]") || line.startsWith("KERNEL") -> TerminalCyan
                 line.startsWith("[prefill]") || line.startsWith("[A/B]") -> TerminalAmber
-                line.startsWith("[error]") -> TerminalRed
+                line.startsWith("[error]") -> TerminalAmber
                 else -> TerminalText.copy(alpha = 0.9f)
             }
             Text(text = line, style = MaterialTheme.typography.labelSmall, color = color)

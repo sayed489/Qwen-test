@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.example.engine.SoCReferenceData
 import com.example.ui.theme.AmberWarn
+import com.example.ui.theme.CobaltAccent
 import com.example.ui.theme.CyanTech
 import com.example.ui.theme.EmeraldPass
 import com.example.ui.theme.HairlineLight
@@ -35,7 +36,6 @@ import com.example.ui.theme.InkMuted
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.SignalCrimson
 import com.example.ui.theme.WarmSurface
 import kotlin.math.max
 
@@ -94,7 +94,7 @@ fun LiveDecodeSparkline(
 
             val targetY = padTop + chartH * (1f - (targetTps / maxVal).toFloat().coerceIn(0f, 1f))
             drawLine(
-                color = SignalCrimson.copy(alpha = 0.85f),
+                color = CobaltAccent.copy(alpha = 0.85f),
                 start = Offset(0f, targetY),
                 end = Offset(w, targetY),
                 strokeWidth = 2.5f,
@@ -155,7 +155,7 @@ fun LiveDecodeSparkline(
             Text(
                 text = "--- 50.0 tok/s Decode Target",
                 style = MaterialTheme.typography.labelSmall,
-                color = SignalCrimson
+                color = CobaltAccent
             )
             Text(
                 text = "Scale: 0..${"%.0f".format(maxVal)} tok/s",
@@ -197,7 +197,7 @@ fun HorizontalMetricBars(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(text = title, style = MaterialTheme.typography.labelLarge, color = InkPrimary)
-            Text(text = targetLabel, style = MaterialTheme.typography.labelSmall, color = SignalCrimson)
+            Text(text = targetLabel, style = MaterialTheme.typography.labelSmall, color = CobaltAccent)
         }
 
         entries.forEach { entry ->
@@ -299,7 +299,7 @@ fun SiliconRooflinePlot(
             listOf(25.0, 50.0, 75.0).forEach { yv ->
                 val y = mapY(yv)
                 drawLine(
-                    color = if (yv == 50.0) SignalCrimson.copy(alpha = 0.75f) else HairlineLight,
+                    color = if (yv == 50.0) CobaltAccent.copy(alpha = 0.75f) else HairlineLight,
                     start = Offset(padL, y),
                     end = Offset(padL + cw, y),
                     strokeWidth = if (yv == 50.0) 2.5f else 1.5f,
@@ -339,8 +339,8 @@ fun SiliconRooflinePlot(
             if (measuredDramGBs > 0.1 && measuredDecodeTps > 0.1) {
                 val dx = mapX(measuredDramGBs.coerceAtMost(maxBw))
                 val dy = mapY(measuredDecodeTps.coerceAtMost(maxTps))
-                drawCircle(color = SignalCrimson.copy(alpha = 0.25f), radius = 16f, center = Offset(dx, dy))
-                drawCircle(color = SignalCrimson, radius = 8f, center = Offset(dx, dy))
+                drawCircle(color = CobaltAccent.copy(alpha = 0.25f), radius = 16f, center = Offset(dx, dy))
+                drawCircle(color = CobaltAccent, radius = 8f, center = Offset(dx, dy))
                 drawCircle(color = PureWhite, radius = 3.5f, center = Offset(dx, dy))
             }
         }
@@ -349,11 +349,11 @@ fun SiliconRooflinePlot(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("Blue: Q4_0 Roofline | Gray: Q8_0", style = MaterialTheme.typography.labelSmall, color = CyanTech)
+            Text("Cyan: Q4_0 Roofline | Gray: Q8_0", style = MaterialTheme.typography.labelSmall, color = CyanTech)
             Text(
-                text = if (measuredDramGBs > 0.1) "Red Dot: THIS DEVICE" else "Run proof to plot THIS DEVICE",
+                text = if (measuredDramGBs > 0.1) "Blue Dot: THIS DEVICE" else "Run proof to plot THIS DEVICE",
                 style = MaterialTheme.typography.labelSmall,
-                color = SignalCrimson
+                color = CobaltAccent
             )
         }
     }
